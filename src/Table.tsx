@@ -78,6 +78,7 @@ import Panel from './Panel';
 import StickyScrollBar from './stickyScrollBar';
 import Column from './sugar/Column';
 import ColumnGroup from './sugar/ColumnGroup';
+import { DefaultExpandIcon } from './utils/expandUtil';
 import { getColumnsKey, validNumberValue } from './utils/valueUtil';
 
 export type CompareProps<T extends React.ComponentType<any>> = (
@@ -319,7 +320,7 @@ const Table = <RecordType extends DefaultRecordType>(
     expandAllInfo,
   ] = useExpand(props, mergedData, getRowKey);
 
-  const ExpandIcon = components?.ExpandIcon;
+  const MergedExpandIcon = components?.ExpandIcon || DefaultExpandIcon;
 
   // ====================== Column ======================
   const scrollX = scroll?.x;
@@ -336,7 +337,7 @@ const Table = <RecordType extends DefaultRecordType>(
       // https://github.com/ant-design/ant-design/issues/23894
       onTriggerExpand,
       expandIcon: mergedExpandIcon,
-      ExpandIcon,
+      ExpandIcon: MergedExpandIcon,
       expandAllInfo,
       expandIconColumnIndex: expandableConfig.expandIconColumnIndex,
       direction,
@@ -920,7 +921,7 @@ const Table = <RecordType extends DefaultRecordType>(
       expandedRowOffset: expandableConfig.expandedRowOffset,
       onTriggerExpand,
       expandIconColumnIndex: expandableConfig.expandIconColumnIndex,
-      ExpandIcon,
+      ExpandIcon: MergedExpandIcon,
       expandAllInfo,
       indentSize: expandableConfig.indentSize,
       allColumnsFixedLeft: flattenColumns.every(col => col.fixed === 'start'),
@@ -980,7 +981,7 @@ const Table = <RecordType extends DefaultRecordType>(
       expandableConfig.expandedRowOffset,
       onTriggerExpand,
       expandableConfig.expandIconColumnIndex,
-      ExpandIcon,
+      MergedExpandIcon,
       expandAllInfo,
       expandableConfig.indentSize,
       emptyNode,

@@ -15,7 +15,6 @@ import type {
   RenderExpandIcon,
   TriggerEventHandler,
 } from '../../interface';
-import { DefaultExpandIcon } from '../../utils/expandUtil';
 import { INTERNAL_COL_DEFINE } from '../../utils/legacyUtil';
 import useWidthColumns from './useWidthColumns';
 
@@ -127,7 +126,7 @@ function useColumns<RecordType>(
     getRowKey: GetRowKey<RecordType>;
     onTriggerExpand: TriggerEventHandler<RecordType>;
     expandIcon: RenderExpandIcon<RecordType>;
-    ExpandIcon?: ExpandIconComponent<RecordType>;
+    ExpandIcon: ExpandIconComponent<RecordType>;
     expandAllInfo?: Pick<ExpandIconProps<RecordType>, 'expanded' | 'expandable' | 'onClick'>;
     rowExpandable?: (record: RecordType) => boolean;
     expandIconColumnIndex?: number;
@@ -198,9 +197,8 @@ function useColumns<RecordType>(
         fixedColumn = prevColumn ? prevColumn.fixed : null;
       }
 
-      const MergedExpandIcon = ExpandIcon || DefaultExpandIcon;
       const expandAllNode = expandAllInfo ? (
-        <MergedExpandIcon type="all" prefixCls={prefixCls} {...expandAllInfo} />
+        <ExpandIcon type="all" prefixCls={prefixCls} {...expandAllInfo} />
       ) : undefined;
       const mergedColumnTitle =
         typeof columnTitle === 'function'

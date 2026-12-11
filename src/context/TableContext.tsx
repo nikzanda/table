@@ -59,7 +59,7 @@ export interface TableContextProps<RecordType = any> {
   expandIcon: RenderExpandIcon<RecordType>;
   onTriggerExpand: TriggerEventHandler<RecordType>;
   expandIconColumnIndex: number;
-  ExpandIcon?: ExpandIconComponent<RecordType>;
+  ExpandIcon: ExpandIconComponent<RecordType>;
   expandAllInfo?: Pick<ExpandIconProps<RecordType>, 'expanded' | 'expandable' | 'onClick'>;
   allColumnsFixedLeft: boolean;
 

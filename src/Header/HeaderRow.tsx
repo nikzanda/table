@@ -9,7 +9,6 @@ import type {
   GetComponentProps,
   StickyOffsets,
 } from '../interface';
-import { DefaultExpandIcon } from '../utils/expandUtil';
 import { getCellFixedInfo } from '../utils/fixUtil';
 import { getColumnsKey } from '../utils/valueUtil';
 import type { TableProps } from '..';
@@ -59,10 +58,9 @@ const HeaderRow = <RecordType extends any>(props: RowProps<RecordType>) => {
   // =============================== Expand ===============================
   const expandColumnIndex = expandIconColumnIndex || 0;
 
-  const MergedExpandIcon = ExpandIcon || DefaultExpandIcon;
   const expandAllNode =
     expandableType === 'nest' && expandAllInfo ? (
-      <MergedExpandIcon type="all" prefixCls={prefixCls} {...expandAllInfo} />
+      <ExpandIcon type="all" prefixCls={prefixCls} {...expandAllInfo} />
     ) : null;
 
   // =============================== Render ===============================
