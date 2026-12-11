@@ -9,6 +9,7 @@ import type {
   GetComponentProps,
   StickyOffsets,
 } from '../interface';
+import { DefaultExpandIcon } from '../utils/expandUtil';
 import { getCellFixedInfo } from '../utils/fixUtil';
 import { getColumnsKey } from '../utils/valueUtil';
 import type { TableProps } from '..';
@@ -37,12 +38,14 @@ const HeaderRow = <RecordType extends any>(props: RowProps<RecordType>) => {
     classNames,
     styles,
   } = props;
-  const { prefixCls, expandIconColumnIndex, nestExpandAllNode } = useContext(TableContext, [
-    'prefixCls',
-    'expandIconColumnIndex',
-    'nestExpandAllNode',
-  ]);
-  const expandColumnIndex = expandIconColumnIndex || 0;
+  const { prefixCls, expandIconColumnIndex, expandableType, ExpandIcon, expandAllInfo } =
+    useContext(TableContext, [
+      'prefixCls',
+      'expandIconColumnIndex',
+      'expandableType',
+      'ExpandIcon',
+      'expandAllInfo',
+    ]);
   let rowProps: React.HTMLAttributes<HTMLElement>;
   if (onHeaderRow) {
     rowProps = onHeaderRow(
@@ -53,30 +56,25 @@ const HeaderRow = <RecordType extends any>(props: RowProps<RecordType>) => {
 
   const columnsKey = getColumnsKey(cells.map(cell => cell.column));
 
-  // `onHeaderCell` can change the span of a cell, which moves the cells after it
-  let colOffset = 0;
+  // =============================== Expand ===============================
+  const expandColumnIndex = expandIconColumnIndex || 0;
 
+  const MergedExpandIcon = ExpandIcon || DefaultExpandIcon;
+  const expandAllNode =
+    expandableType === 'nest' && expandAllInfo ? (
+      <MergedExpandIcon type="all" prefixCls={prefixCls} {...expandAllInfo} />
+    ) : null;
+
+  // =============================== Render ===============================
   return (
     <RowComponent {...rowProps} className={classNames.row} style={styles.row}>
       {cells.map((cell: CellType<RecordType>, cellIndex) => {
-        const { column, colStart, colEnd, colSpan, hasSubColumns } = cell;
+        const { column, colStart, colEnd, colSpan, leafColumnIndex } = cell;
         const fixedInfo = getCellFixedInfo(colStart, colEnd, flattenColumns, stickyOffsets);
 
-        const additionalProps: React.ThHTMLAttributes<HTMLElement> =
+        const additionalProps: React.HTMLAttributes<HTMLElement> =
           column?.onHeaderCell?.(column) || {};
-
-        // Same column as the icons of nested rows, see `getCellProps` in `BodyRow`.
-        // It is the header cell which covers that column once the header spans are applied.
-        const mergedColSpan = additionalProps.colSpan ?? colSpan ?? 1;
-        const mergedColStart = colStart + colOffset;
-        colOffset += mergedColSpan - (colSpan ?? 1);
-
-        const appendNode =
-          !hasSubColumns &&
-          mergedColStart <= expandColumnIndex &&
-          expandColumnIndex < mergedColStart + mergedColSpan
-            ? nestExpandAllNode
-            : null;
+        const appendNode = leafColumnIndex === expandColumnIndex ? expandAllNode : null;
 
         return (
           <Cell

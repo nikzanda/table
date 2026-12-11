@@ -5,6 +5,8 @@ import type {
   Direction,
   ExpandableConfig,
   ExpandableType,
+  ExpandIconComponent,
+  ExpandIconProps,
   ExpandedRowRender,
   GetComponent,
   GetComponentProps,
@@ -57,8 +59,8 @@ export interface TableContextProps<RecordType = any> {
   expandIcon: RenderExpandIcon<RecordType>;
   onTriggerExpand: TriggerEventHandler<RecordType>;
   expandIconColumnIndex: number;
-  /** Expand all control of nested rows. They have no expand column to hold it */
-  nestExpandAllNode?: React.ReactNode;
+  ExpandIcon?: ExpandIconComponent<RecordType>;
+  expandAllInfo?: Pick<ExpandIconProps<RecordType>, 'expanded' | 'expandable' | 'onClick'>;
   allColumnsFixedLeft: boolean;
 
   // Column

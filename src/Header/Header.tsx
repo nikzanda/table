@@ -20,6 +20,7 @@ function parseHeaderRows<RecordType>(
   styles: TableProps['styles']['header'],
 ): CellType<RecordType>[][] {
   const rows: CellType<RecordType>[][] = [];
+  let leafColumnIndex = 0;
 
   function fillRowCells(
     columns: ColumnsType<RecordType>,
@@ -49,6 +50,8 @@ function parseHeaderRows<RecordType>(
           0,
         );
         cell.hasSubColumns = true;
+      } else {
+        cell.leafColumnIndex = leafColumnIndex++;
       }
 
       if ('colSpan' in column) {

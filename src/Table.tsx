@@ -78,7 +78,6 @@ import Panel from './Panel';
 import StickyScrollBar from './stickyScrollBar';
 import Column from './sugar/Column';
 import ColumnGroup from './sugar/ColumnGroup';
-import { DefaultExpandIcon } from './utils/expandUtil';
 import { getColumnsKey, validNumberValue } from './utils/valueUtil';
 
 export type CompareProps<T extends React.ComponentType<any>> = (
@@ -320,16 +319,7 @@ const Table = <RecordType extends DefaultRecordType>(
     expandAllInfo,
   ] = useExpand(props, mergedData, getRowKey);
 
-  // Nested rows have no expand column, so the header of the icon column renders the control
-  const CustomizeExpandIcon = components?.ExpandIcon;
-  const nestExpandAllNode = React.useMemo<React.ReactNode>(() => {
-    if (expandableType !== 'nest' || !expandAllInfo) {
-      return null;
-    }
-
-    const MergedExpandIcon = CustomizeExpandIcon || DefaultExpandIcon;
-    return <MergedExpandIcon type="all" prefixCls={prefixCls} {...expandAllInfo} />;
-  }, [CustomizeExpandIcon, expandAllInfo, expandableType, prefixCls]);
+  const ExpandIcon = components?.ExpandIcon;
 
   // ====================== Column ======================
   const scrollX = scroll?.x;
@@ -346,7 +336,7 @@ const Table = <RecordType extends DefaultRecordType>(
       // https://github.com/ant-design/ant-design/issues/23894
       onTriggerExpand,
       expandIcon: mergedExpandIcon,
-      ExpandIcon: components?.ExpandIcon,
+      ExpandIcon,
       expandAllInfo,
       expandIconColumnIndex: expandableConfig.expandIconColumnIndex,
       direction,
@@ -930,7 +920,8 @@ const Table = <RecordType extends DefaultRecordType>(
       expandedRowOffset: expandableConfig.expandedRowOffset,
       onTriggerExpand,
       expandIconColumnIndex: expandableConfig.expandIconColumnIndex,
-      nestExpandAllNode,
+      ExpandIcon,
+      expandAllInfo,
       indentSize: expandableConfig.indentSize,
       allColumnsFixedLeft: flattenColumns.every(col => col.fixed === 'start'),
       emptyNode,
@@ -989,7 +980,8 @@ const Table = <RecordType extends DefaultRecordType>(
       expandableConfig.expandedRowOffset,
       onTriggerExpand,
       expandableConfig.expandIconColumnIndex,
-      nestExpandAllNode,
+      ExpandIcon,
+      expandAllInfo,
       expandableConfig.indentSize,
       emptyNode,
 
